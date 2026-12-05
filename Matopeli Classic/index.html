@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Matopeli Classic — a tiny, dependency-free Nokia-style Snake game.">
+  <meta name="theme-color" content="#0b0d09">
+  <title>Matopeli Classic — Snake</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <main class="cabinet" aria-labelledby="game-title">
+    <header class="masthead">
+      <p class="eyebrow">Nokia-inspired · 1998</p>
+      <h1 id="game-title">Matopeli<span>Classic</span></h1>
+    </header>
+
+    <section class="console" aria-label="Snake game console">
+      <div class="hud">
+        <div class="hud-cell">
+          <span class="hud-label">Score</span>
+          <output id="score" class="hud-value" aria-label="Score">0000</output>
+        </div>
+        <div class="hud-cell hud-best">
+          <span class="hud-label">High score</span>
+          <output id="high-score" class="hud-value" aria-label="High score">0000</output>
+          <span id="new-high-score" class="hud-badge" aria-label="New high score" hidden>New best!</span>
+        </div>
+        <div class="hud-cell hud-state">
+          <span class="hud-label">Status</span>
+          <output id="status" class="hud-value" aria-live="polite">Ready</output>
+        </div>
+      </div>
+
+      <div class="settings" aria-label="Game settings">
+        <label class="setting">
+          <span class="setting-label">Mode</span>
+          <select id="mode-select" class="setting-select">
+            <option value="classic">Classic (Walls)</option>
+            <option value="wrap">Wrap-Around</option>
+          </select>
+        </label>
+        <label class="setting">
+          <span class="setting-label">Speed</span>
+          <select id="speed-select" class="setting-select">
+            <option value="slow">Slow</option>
+            <option value="normal" selected>Normal</option>
+            <option value="fast">Fast</option>
+          </select>
+        </label>
+        <div class="setting setting-toggle">
+          <span class="setting-label">Sound</span>
+          <button id="sound-toggle" class="btn btn-toggle" type="button" aria-pressed="true" aria-label="Sound" title="Mute sound">
+            <span id="sound-toggle-text">On</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="screen-frame">
+        <div class="screen" id="screen">
+          <canvas id="game" width="640" height="640" role="img" aria-label="Matopeli playfield">
+            Your browser does not support the canvas element.
+          </canvas>
+        </div>
+      </div>
+
+      <div class="controls" role="group" aria-label="Game controls">
+        <button id="start-game" class="btn btn-accent" type="button" aria-label="Start game">Start</button>
+        <button id="pause-game" class="btn" type="button" aria-label="Pause game" aria-keyshortcuts="Space P" disabled>Pause</button>
+        <button id="restart-game" class="btn" type="button" aria-label="Restart game" aria-keyshortcuts="Enter R">Restart</button>
+      </div>
+
+      <div class="dpad" aria-label="Directional controls">
+        <span class="dpad-spacer" aria-hidden="true"></span>
+        <button id="dpad-up" class="btn dpad-btn" type="button" aria-label="Move up" aria-keyshortcuts="ArrowUp W">▲</button>
+        <span class="dpad-spacer" aria-hidden="true"></span>
+        <button id="dpad-left" class="btn dpad-btn" type="button" aria-label="Move left" aria-keyshortcuts="ArrowLeft A">◀</button>
+        <button id="dpad-down" class="btn dpad-btn" type="button" aria-label="Move down" aria-keyshortcuts="ArrowDown S">▼</button>
+        <button id="dpad-right" class="btn dpad-btn" type="button" aria-label="Move right" aria-keyshortcuts="ArrowRight D">▶</button>
+      </div>
+    </section>
+
+    <footer class="legend">
+      <p><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to steer</p>
+      <p><kbd>Space</kbd> or <kbd>P</kbd> to pause · <kbd>Enter</kbd> or <kbd>R</kbd> to play again</p>
+      <p>Tap to start or pause · swipe or use the D-pad to steer</p>
+    </footer>
+  </main>
+
+  <noscript>
+    <p class="noscript">Matopeli Classic needs JavaScript enabled.</p>
+  </noscript>
+
+  <!-- Classic scripts keep the game working from a plain file:// page. -->
+  <script src="js/config.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

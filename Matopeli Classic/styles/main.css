@@ -1,0 +1,610 @@
+/* ==========================================================================
+   Matopeli Classic — retro handheld styling
+   ========================================================================== */
+
+:root {
+  --page: #0a0c08;
+  --text: #dfe8cc;
+  --muted: #8b9c6e;
+  --accent: #cde39b;
+  --panel: #141a10;
+  --panel-high: #1c2416;
+  --bezel: #242d1d;
+  --bezel-high: #3d4c2d;
+  --lcd: #adc47c;
+  --ink: #17270e;
+  --button: #b4cb81;
+  --button-edge: #5c6f37;
+  --focus: #f3ffcf;
+  --mono: "Courier New", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+/* Suppress browser default outlines for pointer interaction; keyboard focus uses :focus-visible. */
+:where(a, button, select, input, textarea, [tabindex]):focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* A bright, offset ring keeps keyboard focus obvious on every control. */
+:where(a, button, select, input, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  font-family: var(--mono);
+  color: var(--text);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(173, 196, 124, 0.16), transparent 60%),
+    radial-gradient(90% 60% at 50% 100%, rgba(58, 79, 38, 0.24), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 4px),
+    var(--page);
+}
+
+body.is-playing {
+  overscroll-behavior: none;
+}
+
+/* -------------------------------------------------------------- masthead */
+
+.cabinet {
+  width: min(100%, 31rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.8rem, 2.5vw, 1.15rem);
+}
+
+.masthead {
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.masthead h1 {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 2.9rem);
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-shadow:
+    0 2px 0 #050704,
+    0 0 24px rgba(205, 227, 155, 0.28);
+}
+
+.masthead h1 span {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.42em;
+  letter-spacing: 0.55em;
+  text-indent: 0.55em; /* Balance the trailing letter-spacing. */
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------- console */
+
+.console {
+  position: relative;
+  padding: clamp(0.85rem, 3vw, 1.3rem);
+  border: 1px solid var(--bezel-high);
+  border-radius: 1.5rem;
+  background: linear-gradient(160deg, var(--panel-high), var(--panel));
+  box-shadow:
+    0 1.6rem 3.2rem rgba(0, 0, 0, 0.55),
+    0 0.15rem 0 rgba(255, 255, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.4);
+  user-select: none;
+}
+
+/* ------------------------------------------------------------------- HUD */
+
+.hud {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+/* --------------------------------------------------------------- settings */
+
+.settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.setting {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.42rem 0.6rem;
+  border: 1px solid rgba(205, 227, 155, 0.14);
+  border-radius: 0.45rem;
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.setting-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.setting-select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.35rem 0.4rem;
+  border: 1px solid rgba(205, 227, 155, 0.24);
+  border-radius: 0.35rem;
+  background: #10150d;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.setting-select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(10, 12, 8, 0.85);
+}
+
+.setting-select:disabled {
+  cursor: not-allowed;
+  color: rgba(205, 227, 155, 0.55);
+  background: #0d110a;
+  opacity: 0.85;
+}
+
+.setting-toggle {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hud-cell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0.42rem 0.6rem;
+  border: 1px solid rgba(205, 227, 155, 0.14);
+  border-radius: 0.45rem;
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.hud-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hud-value {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* One-shot score pop; main.js removes the class after the animation. */
+.hud-value.is-popping {
+  transform-origin: left center;
+  animation: score-pop 340ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes score-pop {
+  0% { transform: scale(1); }
+  35% {
+    transform: scale(1.18);
+    color: var(--focus);
+    text-shadow: 0 0 12px rgba(243, 255, 207, 0.72);
+  }
+  100% { transform: scale(1); }
+}
+
+.hud-state .hud-value {
+  font-size: 0.82rem;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.hud-best {
+  position: relative;
+}
+
+.hud-badge {
+  position: absolute;
+  top: 0.34rem;
+  right: 0.45rem;
+  padding: 0.06rem 0.3rem;
+  border-radius: 0.25rem;
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--accent);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  animation: badge-pulse 900ms ease-in-out infinite alternate;
+}
+
+@keyframes badge-pulse {
+  from { opacity: 0.62; }
+  to { opacity: 1; }
+}
+
+/* ----------------------------------------------------------- screen area */
+
+.screen-frame {
+  padding: clamp(0.55rem, 2.4vw, 0.9rem);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #2d3724, #171d12 62%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 2px 9px rgba(0, 0, 0, 0.72),
+    0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.screen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 0.45rem;
+  background: var(--lcd);
+  box-shadow:
+    inset 0 0 24px rgba(23, 39, 14, 0.32),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.42);
+  touch-action: none;
+}
+
+/* Brief LCD flash when a round ends; decorative only. */
+.screen.is-flashing canvas {
+  animation: screen-flash 560ms ease-out;
+}
+
+@keyframes screen-flash {
+  0% { filter: brightness(1.4) saturate(0.85); }
+  45% { filter: brightness(1.12) saturate(0.95); }
+  100% { filter: brightness(1) saturate(1); }
+}
+
+.screen canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  /* Keep edges crisp if a browser still needs to scale the backing store. */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+.console.is-playing .screen,
+.console.is-playing .screen canvas {
+  overscroll-behavior: contain;
+}
+
+/* Scanlines + a soft glass reflection, without intercepting input. */
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(13, 22, 8, 0.13) 0,
+    rgba(13, 22, 8, 0.13) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+}
+
+.screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.22), transparent 40%);
+  opacity: 0.32;
+}
+
+/* --------------------------------------------------------------- buttons */
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-top: 0.95rem;
+}
+
+.btn {
+  appearance: none;
+  border: 0;
+  border-radius: 0.45rem;
+  padding: 0.75rem 0.4rem;
+  font: inherit;
+  font-size: clamp(0.66rem, 2.6vw, 0.78rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: linear-gradient(#d3e6a6, var(--button));
+  box-shadow:
+    0 4px 0 var(--button-edge),
+    0 8px 14px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 60ms ease,
+    box-shadow 60ms ease,
+    filter 150ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 var(--button-edge),
+    0 3px 8px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  color: rgba(20, 26, 16, 0.55);
+  background: linear-gradient(#4c5940, #3b4632);
+  box-shadow:
+    0 4px 0 #20261a,
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  filter: saturate(0.4);
+}
+
+.btn-accent {
+  background: linear-gradient(#e5f5bc, #bdd88a);
+}
+
+/* Compact mute toggle inside the settings row. */
+.btn-toggle {
+  flex: 0 0 auto;
+  min-width: 5.25rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  box-shadow:
+    0 3px 0 var(--button-edge),
+    0 6px 10px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-toggle:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 var(--button-edge),
+    0 3px 8px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn-toggle.is-muted {
+  color: rgba(223, 232, 204, 0.82);
+  background: linear-gradient(#3c4832, #2c3625);
+  box-shadow:
+    0 3px 0 #1b2116,
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  filter: saturate(0.35);
+}
+
+.btn-toggle.is-muted:hover:not(:disabled) {
+  filter: saturate(0.35) brightness(1.06);
+}
+
+/* ------------------------------------------------------------------ D-pad */
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 4.2rem));
+  grid-template-areas:
+    ". up ."
+    "left down right";
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 0.95rem;
+}
+
+.dpad-spacer {
+  display: block;
+}
+
+.dpad-btn {
+  min-height: 3.2rem;
+  padding: 0.6rem 0;
+  font-size: 1.05rem;
+  line-height: 1;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#dpad-up { grid-area: up; }
+#dpad-down { grid-area: down; }
+#dpad-left { grid-area: left; }
+#dpad-right { grid-area: right; }
+
+/* ---------------------------------------------------------------- legend */
+
+.legend {
+  text-align: center;
+  font-size: 0.7rem;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.legend p {
+  margin: 0.1rem 0;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.35em;
+  padding: 0.06rem 0.34rem;
+  border: 1px solid rgba(205, 227, 155, 0.24);
+  border-bottom-width: 2px;
+  border-radius: 0.28rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.66rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+kbd + kbd {
+  margin-left: 0.14rem;
+}
+
+.noscript {
+  position: fixed;
+  inset: auto 1rem 1rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--bezel-high);
+  border-radius: 0.5rem;
+  background: var(--panel);
+  color: var(--text);
+  text-align: center;
+  font-family: var(--mono);
+}
+
+/* -------------------------------------------------------------- responsive */
+
+@media (max-width: 30rem) {
+  .hud {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hud-state {
+    grid-column: 1 / -1;
+  }
+
+  .settings {
+    grid-template-columns: 1fr;
+  }
+
+  .console {
+    border-radius: 1.15rem;
+  }
+
+  .dpad {
+    grid-template-columns: repeat(3, minmax(0, 4.6rem));
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  body {
+    padding: 0.5rem;
+  }
+
+  .cabinet {
+    gap: 0.6rem;
+  }
+
+  .console {
+    padding: 0.65rem;
+    border-radius: 0.95rem;
+  }
+
+  .eyebrow {
+    display: none;
+  }
+
+  .masthead h1 {
+    font-size: clamp(1.6rem, 11vw, 2.2rem);
+  }
+
+  .controls {
+    gap: 0.4rem;
+  }
+
+  .legend {
+    font-size: 0.62rem;
+    line-height: 1.7;
+  }
+}
+
+/* Keep the cabinet usable in short windows and landscape phones. */
+@media (max-height: 40rem) {
+  body {
+    padding: 0.6rem;
+  }
+
+  .cabinet {
+    gap: 0.6rem;
+  }
+
+  .eyebrow {
+    display: none;
+  }
+
+  .legend {
+    font-size: 0.62rem;
+    line-height: 1.6;
+  }
+}
+
+@media (pointer: coarse) {
+  .dpad-btn {
+    min-height: 3.5rem;
+    font-size: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
