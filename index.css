@@ -2,6 +2,10 @@
 font-family:Cursive,serif;
 }	
 	
+.visibility{
+display:none;
+}
+
 	section,h1,h3{
 		color:#780000;	
 		font-size:2vh;
